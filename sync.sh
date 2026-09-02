@@ -25,6 +25,12 @@ fi
 
 while IFS=: read -r repo_path machine_path; do
     [[ -z "$repo_path" || "$repo_path" == \#* ]] && continue
+
+    if [[ "$repo_path" == *.credentials ]]; then
+        echo "skip: credentials are never synced"
+        continue
+    fi
+
     machine_path="${machine_path/#\~/$HOME}"
 
     if [[ "$direction" == "in" ]]; then

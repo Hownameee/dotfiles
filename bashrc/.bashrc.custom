@@ -1,7 +1,7 @@
 HISTSIZE=10000
 HISTFILESIZE=20000
 
-# some more ls aliases
+# some more aliases
 alias ll='ls -alF'
 alias la='ls -A'
 alias l='ls -CF'
@@ -12,3 +12,4 @@ alias mygitlog='git log --oneline --graph --all'
 alias myenv='python3 -m venv .venv && source .venv/bin/activate'
 alias up='sudo nala update && sudo nala upgrade -y'
 alias ws='gsettings set org.gnome.desktop.wm.preferences num-workspaces'
+alias mycompose='docker compose down -v && docker compose up'

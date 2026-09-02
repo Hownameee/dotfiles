@@ -65,5 +65,6 @@ PROMPT_COMMAND=build_prompt
 
 alias ca='clear'
 alias c='clear && ff'
+alias ssh="kitty +kitten ssh"
 
 fastfetch

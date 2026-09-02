@@ -17,3 +17,16 @@ repo/path:~/.config/path
 Directories are copied into the existing destination; files already there are
 overwritten, but files removed from the source are not deleted from the
 destination.
+
+## Bash
+
+`~/.bashrc` and `~/.bashrc.custom` are synced into `bashrc/`. Keep credentials
+only in `~/.bashrc.credentials`; it is never synced. Your `.bashrc` should load
+both files:
+
+```bash
+[ -r "$HOME/.bashrc.credentials" ] && . "$HOME/.bashrc.credentials"
+[ -r "$HOME/.bashrc.custom" ] && . "$HOME/.bashrc.custom"
+```
+
+Files ending in `.credentials` are ignored by Git and skipped by `sync.sh`.
